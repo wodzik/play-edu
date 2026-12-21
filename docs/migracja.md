@@ -26,7 +26,7 @@ Adresy podstron bez zmian. Przekierowania: `/start` → `/`, `/skontaktuj-sie-z-
 
 - [x] Klucz Web3Forms w `src/data/site.ts` (`formularz.md`).
 - [ ] Testowa wiadomość z formularza po publikacji.
-- [ ] Repozytorium na GitHubie i włączenie Pages (`deploy.md`).
+- [x] Repozytorium na GitHubie (publiczne, historia bez metadanych zdjęć) i włączone Pages.
 - [ ] Akceptacja klientki: wygląd animowanej Ady i teksty jej dymków, blok etapów na „Poznajmy się”, opisy (`alt`) zdjęć w galerii (część jest ogólna, np. „roboty edukacyjne”).
 - [ ] Informacja o przetwarzaniu danych przy formularzu: stara strona jej nie miała, warto dodać tekst od klientki.
-- [ ] Przełączenie DNS i wyłączenie VPS.
+- [ ] Przełączenie DNS w panelu MyDevil (`deploy.md`) i wyłączenie strony na Drupalu. Konto MyDevil zostaje (poczta).

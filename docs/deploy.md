@@ -2,22 +2,33 @@
 
 ## Jak to działa
 
-Push do `main` uruchamia `.github/workflows/deploy.yml`: `withastro/action` buduje stronę, a `deploy-pages` ją publikuje. `public/CNAME` ustawia domenę `play-edu.pl`.
+- Repozytorium: https://github.com/wodzik/play-edu (publiczne).
+- Push do `main` uruchamia `.github/workflows/deploy.yml`: `withastro/action` buduje stronę, `deploy-pages` publikuje.
+- Adres Pages bez domeny: https://wodzik.github.io/play-edu/. Pod nim strona wygląda na rozsypaną, bo linki i style zaczynają się od `/`. Poprawnie działa dopiero na własnej domenie (albo lokalnie: `npm run build && npm run preview`).
 
-## Pierwsze uruchomienie
+## DNS: gdzie jest domena (stan na 2026-12-21)
 
-1. Utwórz repozytorium na GitHubie i wypchnij `main`.
-2. Settings → Pages → Source: **GitHub Actions**.
-3. Bez domeny strona będzie pod `https://<konto>.github.io/<repo>/`, a linki zaczynające się od `/` tam nie zadziałają. Do testów najlepiej od razu podpiąć poddomenę, np. `nowa.play-edu.pl` (tymczasowo wpisaną w `public/CNAME`), albo testować lokalnie przez `npm run preview`.
+- Serwery nazw: `dns1.mydevil.net`, `dns2.mydevil.net`, więc strefę DNS edytuje się w **panelu MyDevil**, nie w OVH (OVH to rejestrator).
+- Poczta `kontakt@play-edu.pl` działa na MyDevil: MX `10 mail31.mydevil.net`, SPF `v=spf1 mx a include:mail31.mydevil.net -all`.
+- Strona: A `@` → `212.91.26.216`, `www` → CNAME `play-edu.pl`.
 
-## Przeniesienie domeny z VPS
+**Nie wyłączaj konta MyDevil**: bez niego przestanie działać poczta, a na nią przychodzą wiadomości z formularza.
 
-1. Sprawdź nową stronę pod adresem testowym (wszystkie podstrony, formularz z prawdziwym kluczem, PDF-y, audio).
-2. W DNS domeny `play-edu.pl`:
-   - rekordy A dla `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - (opcjonalnie IPv6) AAAA: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
-   - CNAME dla `www`: `<konto>.github.io`
-3. Rekordy MX (poczta na `kontakt@play-edu.pl`) zostają bez zmian.
-4. W Settings → Pages wpisz domenę `play-edu.pl`, poczekaj na certyfikat i włącz **Enforce HTTPS**.
-5. Zweryfikuj domenę w ustawieniach konta GitHub (Settings → Pages → Verified domains), żeby nikt inny nie mógł jej podpiąć.
-6. VPS wyłącz dopiero po kilku dniach działania nowej strony. Wcześniej zrób kopię bazy i `sites/default/files`.
+## Przeniesienie strony na GitHub Pages
+
+1. **Weryfikacja domeny na GitHubie** (chroni przed przejęciem domeny przez cudze repo):
+   github.com → Settings (profil) → Pages → Verified domains → Add a domain → `play-edu.pl`.
+   GitHub poda rekord TXT `_github-pages-challenge-wodzik` z wartością. Dodaj go w panelu MyDevil i kliknij Verify.
+2. **Rekordy w panelu MyDevil** (strefa `play-edu.pl`):
+   - usuń A `@` → `212.91.26.216`;
+   - dodaj cztery rekordy A dla `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`;
+   - opcjonalnie AAAA dla `@`: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`;
+   - `www`: CNAME → `wodzik.github.io.`;
+   - **MX i TXT (SPF) zostaw bez zmian.**
+3. **Repo → Settings → Pages → Custom domain**: wpisz `play-edu.pl`, zapisz. Gdy GitHub potwierdzi DNS i wystawi certyfikat (od kilku minut do kilku godzin), zaznacz **Enforce HTTPS**.
+4. Sprawdź podstrony, PDF-y, audio i wyślij testową wiadomość z formularza.
+5. Na MyDevil wyłącz tylko stronę (Drupal). Zrób wcześniej kopię bazy i `sites/default/files`. Konto i pocztę zostaw.
+
+Wariant ostrożny: najpierw dodaj CNAME `nowa` → `wodzik.github.io.`, ustaw w Pages domenę `nowa.play-edu.pl`, przetestuj, a dopiero potem wykonaj krok 2 i zmień domenę w Pages na `play-edu.pl`.
+
+`public/CNAME` przy deployu przez Actions jest ignorowany; domenę ustawia się w ustawieniach Pages.
