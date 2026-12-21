@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Nie ma takiej strony">
+  <section class="section">
+    <div class="wrap lost">
+      <p class="cmds" aria-hidden="true"><span>↑</span><span>↑</span><span>→</span><span>?</span></p>
+      <h1>Robot zgubił drogę</h1>
+      <p class="lead">Pod tym adresem nie ma strony. Może zmieniła nazwę albo link ma literówkę.</p>
+      <a class="btn" href="/">Wróć na stronę główną</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .lost { max-width: 720px; }
+  .lost h1 { font-size: var(--step-3); }
+  .cmds { display: flex; gap: 0.5rem; }
+  .cmds span {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    font-weight: 700;
+    font-size: 1.4rem;
+    background: var(--turkus-jasny);
+    border-radius: 12px;
+  }
+  .cmds span:last-child { background: var(--pomarancz); }
+</style>

@@ -1,0 +1,231 @@
+/* Play Edu: tokeny i style bazowe.
+   Kolory pochodzą z logo (turkus, pomarańcz, róż). Tło strony to „mata do kodowania”, czyli delikatna kratka. */
+
+:root {
+  --turkus: #00c2cc;
+  --turkus-ciemny: #007a82; /* wersja turkusu do tekstu na białym (kontrast 4.9:1) */
+  --turkus-jasny: #e3f8f9;
+  --pomarancz: #ff8c01;
+  --pomarancz-jasny: #fff1df;
+  --roz: #fd218b;
+  --roz-ciemny: #c20f68;
+  --roz-jasny: #ffe6f2;
+  --atrament: #143642; /* kolor tekstu: granatowo-morski zamiast czerni */
+  --atrament-70: #3e5a64;
+  --papier: #ffffff;
+  --mata: #f5fcfc;
+  --kratka: rgb(0 194 204 / 0.13);
+
+  --font-display: 'Fredoka Variable', 'Fredoka', ui-rounded, system-ui, sans-serif;
+  --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+
+  --cell: 48px; /* rozmiar jednego pola kratownicy; robot porusza się po tej siatce */
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --max: 1200px;
+  --radius-tile: 28px;
+  --radius-pill: 999px;
+
+  --step--1: 0.9rem;
+  --step-0: 1.125rem;
+  --step-1: 1.4rem;
+  --step-2: clamp(1.75rem, 1.3rem + 1.6vw, 2.4rem);
+  --step-3: clamp(2.2rem, 1.5rem + 3vw, 3.6rem);
+  --step-4: clamp(3.4rem, 1.8rem + 8vw, 8.5rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  color: var(--atrament);
+  background-color: var(--mata);
+  background-image:
+    linear-gradient(var(--kratka) 1px, transparent 1px),
+    linear-gradient(90deg, var(--kratka) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
+  background-position: center top;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.6em;
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--step-4); font-weight: 650; line-height: 0.95; }
+h2 { font-size: var(--step-3); }
+h3 { font-size: var(--step-2); }
+h4 { font-size: var(--step-1); }
+
+p,
+ul,
+ol,
+dl {
+  margin: 0 0 1em;
+  max-width: 65ch;
+}
+
+p { text-wrap: pretty; }
+
+a {
+  color: var(--turkus-ciemny);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+a:hover { color: var(--roz-ciemny); }
+
+:focus-visible {
+  outline: 3px solid var(--roz);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--atrament);
+  color: var(--papier);
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+}
+
+.skip-link:focus { top: 1rem; color: var(--papier); }
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--max));
+  margin-inline: auto;
+}
+
+.lead {
+  font-size: var(--step-1);
+  line-height: 1.45;
+  color: var(--atrament-70);
+}
+
+/* Przyciski mają kształt kapsuły jak klocki w logo. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.6rem;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--atrament);
+  background: var(--turkus);
+  border: 0;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--turkus-ciemny);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover {
+  color: var(--atrament);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--turkus-ciemny);
+}
+
+.btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--turkus-ciemny);
+}
+
+.btn--pomarancz { background: var(--pomarancz); box-shadow: 0 4px 0 #b86400; }
+.btn--pomarancz:hover { box-shadow: 0 6px 0 #b86400; }
+.btn--pomarancz:active { box-shadow: 0 1px 0 #b86400; }
+
+.btn--roz { background: var(--roz); color: var(--papier); box-shadow: 0 4px 0 var(--roz-ciemny); }
+.btn--roz:hover { color: var(--papier); box-shadow: 0 6px 0 var(--roz-ciemny); }
+.btn--roz:active { box-shadow: 0 1px 0 var(--roz-ciemny); }
+
+/* Kropki z logo jako znacznik grupy odbiorców („Dla nauczycieli”, „Dla rodziców”). */
+.audience {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 500;
+}
+
+.audience::before {
+  content: '';
+  width: 0.9em;
+  height: 0.9em;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.audience--turkus { color: var(--turkus-ciemny); }
+.audience--pomarancz { color: #b35f00; }
+.audience--roz { color: var(--roz-ciemny); }
+
+.section {
+  position: relative;
+  padding-block: clamp(4rem, 10vw, 8rem);
+}
+
+/* Bez JS i przy ograniczonym ruchu wszystko jest widoczne od razu.
+   Klasa .js-motion pojawia się dopiero, gdy skrypt animacji wystartuje. */
+.tiles-mask { display: none; }
+.js-motion .tiles-mask { display: grid; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+main { padding-bottom: clamp(2rem, 5vw, 4rem); }

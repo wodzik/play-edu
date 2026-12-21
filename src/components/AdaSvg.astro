@@ -1,0 +1,47 @@
+---
+// Ada Pixel narysowana w SVG na podstawie zdjęć pacynki.
+// Części mają klasy, żeby motion.ts mógł je animować osobno: mruganie (.ada-eyes), machanie (.ada-arm-l), kitka (.ada-tuft).
+// Punkty obrotu (ramię 64,172; kitka 94,54; oczy 100,118) są też wpisane w motion.ts → adaGuide().
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+<svg class:list={['ada-svg', cls]} viewBox="0 0 200 270" aria-hidden="true" focusable="false">
+  <!-- sukienka -->
+  <path class="ada-dress" d="M60 150 C52 200 44 240 40 270 H160 C156 240 148 200 140 150 Z" fill="#3f8f3a" />
+  <path d="M72 186 C70 214 66 244 64 270 M128 186 C130 214 134 244 136 270" stroke="#357a31" stroke-width="3" fill="none" opacity="0.6" />
+
+  <!-- lewa rączka (z perspektywy patrzącego): macha -->
+  <g class="ada-arm-l">
+    <path d="M60 182 C40 178 26 160 24 142 C22 128 40 124 46 138 C50 150 58 162 70 170 Z" fill="#f2c7a1" />
+  </g>
+  <!-- prawa rączka -->
+  <g class="ada-arm-r">
+    <path d="M140 182 C160 178 174 160 176 142 C178 128 160 124 154 138 C150 150 142 162 130 170 Z" fill="#f2c7a1" />
+  </g>
+
+  <!-- kitka z zieloną gumką -->
+  <g class="ada-tuft">
+    <path d="M88 52 C70 46 54 30 60 14 C66 0 88 6 96 24 C100 34 98 46 92 54 Z" fill="#f2785a" />
+    <path d="M70 18 C76 14 84 18 88 26" stroke="#e0603f" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.6" />
+    <ellipse cx="94" cy="52" rx="13" ry="9" fill="#3f8f3a" transform="rotate(-20 94 52)" />
+  </g>
+
+  <!-- głowa -->
+  <ellipse cx="100" cy="116" rx="64" ry="62" fill="#f6d3b3" />
+  <!-- włosy: czapeczka z przedziałkiem na boku -->
+  <path d="M36 124 C30 80 58 52 100 52 C144 52 170 82 164 124 C160 104 150 90 134 84 C120 92 96 92 78 84 C58 90 42 104 36 124 Z" fill="#f2785a" />
+  <path d="M78 84 C92 76 104 66 110 56" stroke="#e0603f" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.5" />
+
+  <!-- buzia -->
+  <g class="ada-eyes">
+    <ellipse cx="80" cy="118" rx="5.5" ry="7" fill="#1f1a17" />
+    <ellipse cx="120" cy="118" rx="5.5" ry="7" fill="#1f1a17" />
+  </g>
+  <circle cx="64" cy="136" r="10" fill="#f39a86" opacity="0.75" />
+  <circle cx="136" cy="136" r="10" fill="#f39a86" opacity="0.75" />
+  <path class="ada-smile" d="M76 136 Q100 160 124 136" stroke="#1f1a17" stroke-width="3.5" fill="none" stroke-linecap="round" />
+</svg>
+
+<style>
+  .ada-svg { display: block; width: 100%; height: auto; overflow: visible; }
+</style>

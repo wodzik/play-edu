@@ -1,0 +1,54 @@
+---
+// Sekcja „zdjęcie + tekst”. flip = zdjęcie po prawej stronie.
+import TileImage from './TileImage.astro';
+
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+  flip?: boolean;
+  ratio?: string;
+  id?: string;
+}
+
+const { image, alt, flip = false, ratio = '4 / 5', id } = Astro.props;
+---
+<section class:list={['feature', 'section', { 'feature--flip': flip }]} id={id}>
+  <div class="wrap feature__grid">
+    <div class="feature__media">
+      <TileImage src={image} alt={alt} ratio={ratio} />
+    </div>
+    <div class="feature__body" data-reveal>
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .feature__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
+  }
+
+  .feature--flip .feature__media { order: 2; }
+
+  .feature__body :global(.btn) { margin-top: 0.75rem; }
+
+  .feature__body :global(dl) { margin-top: 1.5rem; }
+  .feature__body :global(dt) {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.2rem;
+    margin-top: 1rem;
+  }
+  .feature__body :global(dd) { margin: 0.2rem 0 0; }
+
+  @media (max-width: 860px) {
+    .feature__grid { grid-template-columns: 1fr; }
+    .feature--flip .feature__media { order: 0; }
+    .feature__media { max-width: 520px; }
+    /* Na telefonie niższe kadry, żeby zdjęcie nie zajmowało całego ekranu. */
+    .feature__media :global(.tile-image) { aspect-ratio: 4 / 3; }
+  }
+</style>

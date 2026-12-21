@@ -1,0 +1,126 @@
+---
+// Odtwarzacz „Posłuchaj o Play Edu”. Natywny <audio> jest ukryty, sterujemy nim własnym przyciskiem.
+// Bez JS pokazuje się zwykły odtwarzacz przeglądarki.
+import Icon from './Icon.astro';
+interface Props { src: string; label: string }
+const { src, label } = Astro.props;
+---
+<div class="audio" data-audio>
+  <button class="audio__btn" type="button" aria-label={`Odtwórz: ${label}`} hidden>
+    <span class="audio__icon audio__icon--play"><Icon name="play" size={26} /></span>
+    <span class="audio__icon audio__icon--pause"><Icon name="pause" size={26} /></span>
+  </button>
+  <div class="audio__meta">
+    <p class="audio__label">{label}</p>
+    <div class="audio__track" hidden>
+      <input class="audio__seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Przewiń nagranie" />
+      <span class="audio__time">0:00</span>
+    </div>
+    <audio class="audio__el" src={src} preload="metadata" controls></audio>
+  </div>
+</div>
+
+<script>
+  const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  document.querySelectorAll<HTMLElement>('[data-audio]').forEach((root) => {
+    const audio = root.querySelector('audio')!;
+    const btn = root.querySelector<HTMLButtonElement>('.audio__btn')!;
+    const track = root.querySelector<HTMLElement>('.audio__track')!;
+    const seek = root.querySelector<HTMLInputElement>('.audio__seek')!;
+    const time = root.querySelector<HTMLElement>('.audio__time')!;
+    const label = btn.getAttribute('aria-label')!.replace('Odtwórz: ', '');
+
+    audio.controls = false;
+    btn.hidden = false;
+    track.hidden = false;
+
+    const sync = () => {
+      const d = audio.duration || 0;
+      seek.value = d ? String((audio.currentTime / d) * 100) : '0';
+      seek.style.setProperty('--p', `${seek.value}%`);
+      time.textContent = d ? `${fmt(audio.currentTime)} / ${fmt(d)}` : fmt(audio.currentTime);
+    };
+
+    btn.addEventListener('click', () => (audio.paused ? audio.play() : audio.pause()));
+    audio.addEventListener('play', () => {
+      root.classList.add('is-playing');
+      btn.setAttribute('aria-label', `Zatrzymaj: ${label}`);
+    });
+    audio.addEventListener('pause', () => {
+      root.classList.remove('is-playing');
+      btn.setAttribute('aria-label', `Odtwórz: ${label}`);
+    });
+    audio.addEventListener('timeupdate', sync);
+    audio.addEventListener('loadedmetadata', sync);
+    seek.addEventListener('input', () => {
+      if (audio.duration) audio.currentTime = (Number(seek.value) / 100) * audio.duration;
+    });
+  });
+</script>
+
+<style>
+  .audio {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    max-width: 440px;
+    padding: 0.75rem 1.25rem 0.75rem 0.75rem;
+    background: var(--papier);
+    border-radius: var(--radius-pill);
+    box-shadow: 0 0 0 2px var(--turkus-jasny), 0 10px 30px rgb(20 54 66 / 0.08);
+  }
+
+  .audio__btn {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    color: var(--papier);
+    background: var(--roz);
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--roz-ciemny);
+  }
+
+  .audio__btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--roz-ciemny); }
+  .audio__icon { grid-area: 1 / 1; display: grid; }
+  .audio__icon--pause, .is-playing .audio__icon--play { display: none; }
+  .is-playing .audio__icon--pause { display: grid; }
+
+  .audio__meta { flex: 1; min-width: 0; }
+  .audio__label { margin: 0 0 0.3rem; font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; }
+
+  .audio__track { display: flex; align-items: center; gap: 0.75rem; }
+  .audio__track[hidden] { display: none; }
+  .audio__time { font-size: 0.85rem; color: var(--atrament-70); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .audio__seek {
+    flex: 1;
+    height: 8px;
+    appearance: none;
+    background: linear-gradient(90deg, var(--turkus) var(--p, 0%), var(--turkus-jasny) var(--p, 0%));
+    border-radius: 99px;
+    cursor: pointer;
+  }
+
+  .audio__seek::-webkit-slider-thumb {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    background: var(--atrament);
+    border: 3px solid var(--papier);
+    border-radius: 50%;
+  }
+
+  .audio__seek::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    background: var(--atrament);
+    border: 3px solid var(--papier);
+    border-radius: 50%;
+  }
+
+  .audio__el { width: 100%; }
+</style>

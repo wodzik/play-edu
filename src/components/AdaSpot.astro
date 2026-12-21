@@ -1,0 +1,10 @@
+---
+// Znacznik dla AdaGuide: od tego miejsca strony Ada wychyla się z podanej krawędzi i mówi `say`.
+// side="hide" chowa Adę (np. przed sekcją, w której jest jej zdjęcie z animacją).
+interface Props { side: 'left' | 'right' | 'hide'; say?: string }
+const { side, say = '' } = Astro.props;
+---
+<div class="ada-spot" data-ada-spot={side} data-say={say} aria-hidden="true"></div>
+<style>
+  .ada-spot { height: 0; }
+</style>

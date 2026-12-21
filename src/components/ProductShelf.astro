@@ -1,0 +1,81 @@
+---
+// Półka „Materiały edukacyjne”: na szerokim ekranie przewija się w poziomie (motion.ts → productShelf).
+import { Image } from 'astro:assets';
+import { products } from '../data/products';
+---
+<section class="shelf" data-shelf aria-labelledby="materialy-title">
+  <div class="shelf__track" data-shelf-track>
+    <div class="shelf__intro">
+      <h2 id="materialy-title">Materiały edukacyjne</h2>
+      <p class="lead">Playbooki i pacynka, z którymi pracuję na co dzień. Do kupienia w moim sklepie na Naffy.</p>
+    </div>
+    {products.map((p, i) => (
+      <article class:list={['product', `product--${['turkus', 'pomarancz', 'roz'][i % 3]}`]}>
+        <div class="product__img">
+          <Image src={p.image} alt={p.alt} widths={[400, 700]} sizes="(max-width: 1000px) 90vw, 420px" />
+        </div>
+        <h3>{p.title}</h3>
+        <p>{p.text}</p>
+        <a class="btn" href={p.href} target="_blank" rel="noopener">{p.cta}</a>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .shelf {
+    position: relative;
+    z-index: 1;
+    padding-block: clamp(4rem, 8vw, 6rem);
+    overflow: hidden;
+  }
+
+  .shelf__track {
+    display: flex;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    padding-inline: max(var(--gutter), calc((100vw - var(--max)) / 2));
+    width: max-content;
+    align-items: stretch;
+  }
+
+  .shelf__intro {
+    flex: 0 0 min(380px, 80vw);
+    align-self: center;
+  }
+
+  .product {
+    flex: 0 0 min(420px, 82vw);
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem 1.25rem 1.75rem;
+    background: var(--papier);
+    border-radius: var(--radius-tile);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+  }
+
+  .product--turkus { --accent: var(--turkus); --accent-soft: var(--turkus-jasny); }
+  .product--pomarancz { --accent: var(--pomarancz); --accent-soft: var(--pomarancz-jasny); }
+  .product--roz { --accent: var(--roz); --accent-soft: var(--roz-jasny); }
+
+  .product__img {
+    display: grid;
+    place-items: center;
+    height: 300px;
+    margin-bottom: 1.5rem;
+    background: var(--accent-soft);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .product__img img { width: 100%; height: 100%; object-fit: contain; padding: 1rem; }
+  .product--roz .product__img img { object-fit: cover; padding: 0; }
+
+  .product h3 { font-size: var(--step-1); }
+  .product p { flex: 1; }
+  .product .btn { align-self: flex-start; }
+
+  @media (max-width: 999px) {
+    .shelf__track { width: auto; flex-direction: column; padding-inline: var(--gutter); }
+    .shelf__intro, .product { flex-basis: auto; max-width: 560px; }
+  }
+</style>

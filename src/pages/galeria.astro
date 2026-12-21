@@ -1,0 +1,177 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import { Image, getImage } from 'astro:assets';
+import { photos, certificates, type GalleryItem } from '../data/gallery';
+
+// Wszystkie pliki z katalogów galerii; dane (kolejność, opisy) bierzemy z src/data/gallery.ts.
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/img/{galeria,certyfikaty}/*.{jpg,png}', { eager: true });
+
+async function resolve(dir: string, items: GalleryItem[]) {
+  return Promise.all(
+    items.map(async (item) => {
+      const mod = files[`../assets/img/${dir}/${item.file}`];
+      if (!mod) throw new Error(`Brak pliku galerii: ${dir}/${item.file}`);
+      const full = await getImage({ src: mod.default, width: Math.min(1600, mod.default.width), format: 'webp' });
+      return { ...item, image: mod.default, full: full.src };
+    }),
+  );
+}
+
+const photoList = await resolve('galeria', photos);
+const certList = await resolve('certyfikaty', certificates);
+---
+<Layout title="W obiektywie" description="Kadry z zajęć i warsztatów Play Edu oraz certyfikaty: Code Week, NASK, Google AI.">
+  <PageHero
+    title="Kadry z codziennej pracy"
+    lead="Zobacz kadry z moich zajęć i warsztatów: to zapis konkretnych wyzwań oraz metod pracy, które stosuję w praktyce. To tutaj teoria Play Edu zmienia się w namacalne doświadczenie, a mądra zabawa otwiera drzwi do świata logiki. Zatrzymaj się na chwilę i poczuj energię edukacji bez ekranów."
+  />
+
+  <section class="wrap">
+    <ul class="gallery" data-gallery>
+      {photoList.map((p) => (
+        <li>
+          <a href={p.full} data-lightbox>
+            <Image src={p.image} alt={p.alt} widths={[360, 600]} sizes="(max-width: 600px) 50vw, 300px" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section certs">
+    <div class="wrap">
+      <div data-reveal>
+        <h2>Potwierdzone uznaniem</h2>
+        <p>
+          Z wykształcenia jestem nauczycielem z kilkunastoletnim stażem, który od 2019 roku aktywnie wprowadza najmłodszych w świat algorytmów.
+          Prezentowane wyróżnienia to zapis moich sukcesów w konkursach oraz udziału w ogólnopolskich wydarzeniach promujących kodowanie. Choć to tylko
+          wybrana część moich certyfikatów, każdy z nich jest dowodem na autentyczną praktykę i żywą obecność w świecie edukacji, które stoją za marką Play Edu.
+        </p>
+      </div>
+      <ul class="certs__list" data-stagger>
+        {certList.map((c) => (
+          <li>
+            <a href={c.full} data-lightbox>
+              <Image src={c.image} alt={c.alt} widths={[300, 500]} sizes="220px" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <dialog class="lightbox" aria-label="Powiększone zdjęcie">
+    <img alt="" />
+    <button class="lightbox__close" type="button" aria-label="Zamknij">✕</button>
+    <button class="lightbox__nav lightbox__prev" type="button" aria-label="Poprzednie zdjęcie">‹</button>
+    <button class="lightbox__nav lightbox__next" type="button" aria-label="Następne zdjęcie">›</button>
+  </dialog>
+</Layout>
+
+<script>
+  // Prosty lightbox na <dialog>. Bez JS link otwiera powiększone zdjęcie w przeglądarce.
+  const dialog = document.querySelector<HTMLDialogElement>('.lightbox')!;
+  const img = dialog.querySelector('img')!;
+  let group: HTMLAnchorElement[] = [];
+  let index = 0;
+
+  const show = (i: number) => {
+    index = (i + group.length) % group.length;
+    const link = group[index];
+    img.src = link.href;
+    img.alt = link.querySelector('img')?.alt ?? '';
+  };
+
+  document.querySelectorAll<HTMLAnchorElement>('[data-lightbox]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      group = [...link.closest('ul')!.querySelectorAll<HTMLAnchorElement>('[data-lightbox]')];
+      show(group.indexOf(link));
+      dialog.showModal();
+    });
+  });
+
+  dialog.querySelector('.lightbox__close')!.addEventListener('click', () => dialog.close());
+  dialog.querySelector('.lightbox__prev')!.addEventListener('click', () => show(index - 1));
+  dialog.querySelector('.lightbox__next')!.addEventListener('click', () => show(index + 1));
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(index - 1);
+    if (e.key === 'ArrowRight') show(index + 1);
+  });
+</script>
+
+<style>
+  .gallery {
+    columns: 4 160px;
+    column-gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    max-width: none;
+  }
+
+  .gallery li { break-inside: avoid; margin-bottom: 1rem; }
+
+  .gallery a, .certs__list a {
+    display: block;
+    overflow: hidden;
+    border-radius: 18px;
+    background: var(--turkus-jasny);
+  }
+
+  .gallery img, .certs__list img {
+    width: 100%;
+    transition: transform 0.4s ease;
+  }
+
+  .gallery a:hover img, .certs__list a:hover img { transform: scale(1.04); }
+
+  .certs__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+    padding: 0;
+    list-style: none;
+    max-width: none;
+  }
+
+  .certs__list a { background: var(--papier); box-shadow: 0 0 0 2px var(--turkus-jasny); padding: 0.5rem; }
+  .certs__list img { border-radius: 10px; aspect-ratio: 3 / 4; object-fit: cover; object-position: top; }
+
+  .lightbox {
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgb(20 54 66 / 0.94);
+  }
+
+  .lightbox[open] { display: grid; place-items: center; }
+  .lightbox::backdrop { background: transparent; }
+  .lightbox img { max-width: min(92vw, 1600px); max-height: 86vh; border-radius: 14px; }
+
+  .lightbox button {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    font-size: 1.8rem;
+    line-height: 1;
+    color: var(--atrament);
+    background: var(--papier);
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  .lightbox__close { top: 1.25rem; right: 1.25rem; }
+  .lightbox__prev { left: 1.25rem; top: 50%; translate: 0 -50%; }
+  .lightbox__next { right: 1.25rem; top: 50%; translate: 0 -50%; }
+</style>

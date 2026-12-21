@@ -1,0 +1,112 @@
+---
+// Robot na kratownicy: warstwa pod treścią strony głównej. Trasę wylicza scripts/motion.ts
+// z punktów [data-waypoint] (wstaw <Waypoint side="left|right" /> między sekcjami).
+// Widoczny tylko na szerokich ekranach i bez prefers-reduced-motion.
+---
+<div class="robot-track" data-robot-track aria-hidden="true">
+  <svg class="robot-track__svg" preserveAspectRatio="none">
+    <path class="track-ghost" d="" />
+    <path class="track-done" d="" />
+    <g class="robot">
+      <rect x="-22" y="-22" width="44" height="44" rx="14" class="robot__body" />
+      <rect x="-14" y="-26" width="16" height="7" rx="3.5" class="robot__wheel" />
+      <rect x="-14" y="19" width="16" height="7" rx="3.5" class="robot__wheel" />
+      <circle cx="9" cy="-8" r="4.5" class="robot__eye" />
+      <circle cx="9" cy="8" r="4.5" class="robot__eye" />
+    </g>
+  </svg>
+
+  <div class="robot-program">
+    <span class="robot-program__label">Program robota</span>
+    <span class="robot-program__cmd" data-cmd="down">↓</span>
+    <span class="robot-program__cmd" data-cmd="right">→</span>
+    <span class="robot-program__cmd" data-cmd="left">←</span>
+    <span class="robot-program__cmd" data-cmd="up">↑</span>
+  </div>
+</div>
+
+<style>
+  .robot-track {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .robot-track:global(.is-ready) { opacity: 1; }
+
+  .robot-track__svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    overflow: visible;
+  }
+
+  .track-ghost {
+    fill: none;
+    stroke: var(--turkus);
+    stroke-opacity: 0.35;
+    stroke-width: 3;
+    stroke-dasharray: 2 12;
+    stroke-linecap: round;
+  }
+
+  .track-done {
+    fill: none;
+    stroke: var(--turkus);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .robot__body { fill: var(--roz); }
+  .robot__wheel { fill: var(--atrament); }
+  .robot__eye { fill: var(--papier); }
+
+  .robot-program {
+    position: fixed;
+    z-index: 40;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.45rem 0.6rem 0.45rem 1rem;
+    background: var(--papier);
+    border-radius: var(--radius-pill);
+    box-shadow: 0 0 0 2px var(--turkus-jasny), 0 10px 30px rgb(20 54 66 / 0.1);
+    opacity: 0;
+    translate: 0 1rem;
+    transition: opacity 0.3s ease, translate 0.3s ease;
+  }
+
+  /* Panel widać tylko wtedy, gdy trasa robota jest na ekranie. */
+  .robot-track:global(.is-active) .robot-program { opacity: 1; translate: 0 0; }
+
+  .robot-program__label {
+    margin-right: 0.35rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+
+  .robot-program__cmd {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    font-weight: 700;
+    border-radius: 10px;
+    background: var(--turkus-jasny);
+    color: var(--atrament-70);
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+
+  .robot-program__cmd:global(.is-active) {
+    background: var(--pomarancz);
+    color: var(--atrament);
+    transform: scale(1.12);
+  }
+</style>

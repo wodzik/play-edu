@@ -1,0 +1,81 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Feature from '../components/Feature.astro';
+import Downloads from '../components/Downloads.astro';
+import { playIdeas, paperAcademy, buildIt } from '../data/downloads';
+
+import hero from '../assets/img/inspiracje/hero-roboty.jpg';
+import zabawy from '../assets/img/inspiracje/zabawy-logiczne.jpg';
+import papier from '../assets/img/inspiracje/akademia-papieru.jpg';
+import zbuduj from '../assets/img/inspiracje/zbuduj-to-sam.jpg';
+---
+<Layout title="Inspiracje" description="Darmowe materiały do pobrania: zabawy z kodowaniem bez ekranów, karty do wydruku i konstrukcyjne wyzwania z klockami." ogImage={hero}>
+  <PageHero
+    title="Strefa inspiracji"
+    lead="Darmowe pomysły na mądrą zabawę: pobierz, wydrukuj i działaj. Bez ekranów, z tym, co masz pod ręką."
+    image={hero}
+    alt="Roboty edukacyjne"
+  >
+    <nav class="jump" aria-label="Działy strony" data-hero-extra>
+      <a href="#baw-sie-kodowaniem">Baw się kodowaniem</a>
+      <a href="#akademia-papieru">Akademia papieru</a>
+      <a href="#zbuduj-to-sam">Zbuduj to sam</a>
+    </nav>
+  </PageHero>
+
+  <Feature image={zabawy} alt="Zabawy logiczne" id="baw-sie-kodowaniem" ratio="1 / 1">
+    <h2>Baw się kodowaniem: twórz mądrą zabawę</h2>
+    <p>
+      Poznaj autorskie pomysły na edukację bez ekranów. Odkrywam przed Tobą, jak za pomocą przedmiotów codziennego użytku wprowadzić dzieci w świat
+      algorytmów poprzez ruch i kreatywne doświadczanie.
+    </p>
+    <p>To gotowe przepisy na zabawę, które zamieniają naukę logicznego myślenia w fascynującą przygodę.</p>
+  </Feature>
+  <div class="wrap">
+    <Downloads heading="Pobierz materiały" items={playIdeas} color="turkus" />
+  </div>
+
+  <Feature image={papier} alt="Dziecko wycina" id="akademia-papieru" flip ratio="1 / 1">
+    <h2>Akademia papieru: wydrukuj i działaj</h2>
+    <p>
+      Gotowe zestawy kreatywnych arkuszy, które pomagają dostrzec algorytmy i sekwencje w otaczającym nas świecie. Wystarczy je pobrać, by za pomocą
+      estetycznych materiałów graficznych wprowadzić dzieci w świat logiki i kodowania offline.
+    </p>
+    <p>To inspirujące narzędzia stworzone z myślą o wszechstronnym rozwoju Twoich podopiecznych, które stają się bazą do nieszablonowej aktywności.</p>
+  </Feature>
+  <div class="wrap">
+    <Downloads heading="Do pobrania" items={paperAcademy} color="pomarancz" />
+  </div>
+
+  <Feature image={zbuduj} alt="Dziecko buduje z klocków" id="zbuduj-to-sam" ratio="1 / 1">
+    <h2>Zbuduj to sam: konstrukcyjne wyzwania</h2>
+    <p>
+      Zbiór autorskich wyzwań z klockami, które rozwijają wyobraźnię przestrzenną i umiejętności inżynierskie. Moje propozycje uczą cierpliwości oraz
+      precyzyjnego wykonywania procedur krok po kroku.
+    </p>
+    <p>
+      To niezbędny etap w nauce kodowania: zanim dziecko wyda sekwencję poleceń robotom, samo doświadcza procesu projektowania poprzez mądrą
+      i angażującą zabawę.
+    </p>
+  </Feature>
+  <div class="wrap">
+    <Downloads heading="Zbuduj to sam" items={buildIt} color="roz" />
+  </div>
+</Layout>
+
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+  .jump a {
+    padding: 0.55rem 1.1rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--atrament);
+    text-decoration: none;
+    background: var(--papier);
+    border-radius: var(--radius-pill);
+    box-shadow: 0 0 0 2px var(--turkus-jasny);
+  }
+  .jump a:hover { box-shadow: 0 0 0 2px var(--turkus); }
+  :global(#baw-sie-kodowaniem), :global(#akademia-papieru), :global(#zbuduj-to-sam) { padding-bottom: 0; }
+</style>

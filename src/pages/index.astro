@@ -1,0 +1,337 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TileImage from '../components/TileImage.astro';
+import Feature from '../components/Feature.astro';
+import AudioPlayer from '../components/AudioPlayer.astro';
+import ProductShelf from '../components/ProductShelf.astro';
+import RobotTrack from '../components/RobotTrack.astro';
+import Waypoint from '../components/Waypoint.astro';
+import Icon from '../components/Icon.astro';
+
+import heroImg from '../assets/img/start/hero-maki.jpg';
+import czasNaZabawe from '../assets/img/start/czas-na-zabawe.jpg';
+import materialyNaJuz from '../assets/img/start/materialy-na-juz.jpg';
+import kodowanieWDomu from '../assets/img/start/kodowanie-w-domu.jpg';
+import rozwiazania from '../assets/img/start/rozwiazania-dla-rodzicow.jpg';
+import warsztaty from '../assets/img/start/warsztaty.jpg';
+
+const title = 'Play Edu';
+---
+<Layout>
+  <div class="home">
+    <RobotTrack />
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <div class="hero__dots" aria-hidden="true">
+            <span data-hero-dot class="dot dot--turkus"></span>
+            <span data-hero-dot class="dot dot--pomarancz"></span>
+            <span data-hero-dot class="dot dot--roz"></span>
+          </div>
+          <h1 data-hero-title aria-label={title}>
+            {[...title].map((c) => <span class="ch" aria-hidden="true">{c === ' ' ? '\u00a0' : c}</span>)}
+          </h1>
+          <p class="hero__tagline" data-hero-lead>Zabawy z kodowaniem</p>
+          <div data-hero-extra>
+            <AudioPlayer src="/audio/posluchaj-o-play-edu.mp3" label="Posłuchaj o Play Edu" />
+          </div>
+        </div>
+        <div class="hero__media" data-hero-media>
+          <TileImage src={heroImg} alt="Zdjęcie wśród maków" ratio="4 / 5" eager sizes="(max-width: 860px) 100vw, 45vw" />
+        </div>
+      </div>
+    </section>
+
+    <Waypoint side="left" />
+
+    <!-- Kim jestem -->
+    <section class="section intro">
+      <div class="wrap"><div class="intro__inner" data-reveal>
+        <h2>Tworzę, uczę, inspiruję</h2>
+        <p class="lead">
+          Nazywam się Lucyna Wodzikowska. Jestem nauczycielką z kilkunastoletnim doświadczeniem w pracy z dziećmi i certyfikowaną trenerką w oświacie.
+          Na co dzień koduję z przedszkolakami oraz uczniami edukacji wczesnoszkolnej, realizując autorskie programy warsztatowe.
+        </p>
+        <a href="/poznajmy-sie">Poznajmy się bliżej</a>
+      </div></div>
+    </section>
+
+    <Waypoint side="right" />
+
+    <!-- Czym jest kodowanie -->
+    <section class="section">
+      <div class="wrap what">
+        <div class="what__text" data-reveal>
+          <h2>Czym właściwie jest kodowanie?</h2>
+          <p>
+            Wiele osób, słysząc słowo „kodowanie”, widzi przed oczami rzędy skomplikowanych znaków na ekranie monitora. Tymczasem w edukacji najmłodszych
+            kodowanie to przede wszystkim forma aktywności, która wcale nie wymaga użycia komputera. Kodowanie to w rzeczywistości sposób przekazywania
+            informacji za pomocą symboli, znaków i umownych gestów. W rzeczywistości spotykamy się z nim na każdym kroku:
+          </p>
+        </div>
+        <ul class="codes" data-stagger>
+          <li class="code code--turkus">
+            <span class="code__icon"><Icon name="note" size={32} /></span>
+            <span><strong>W muzyce</strong>, gdzie nuty stanowią zapis melodii.</span>
+          </li>
+          <li class="code code--pomarancz">
+            <span class="code__icon"><Icon name="light" size={32} /></span>
+            <span><strong>W ruchu drogowym</strong>, gdy sygnalizacja świetlna przekazuje konkretne instrukcje: czerwone światło oznacza „stój”, a zielone „jedź”.</span>
+          </li>
+          <li class="code code--roz">
+            <span class="code__icon"><Icon name="map" size={32} /></span>
+            <span><strong>Podczas korzystania z mapy</strong>, gdzie symbole graficzne zastępują opisy słowne, ułatwiając orientację w terenie.</span>
+          </li>
+        </ul>
+        <div class="what__more" data-reveal>
+          <p>
+            Kodowanie w przedszkolu i szkole to nauka logicznego i skutecznego podchodzenia do wyzwań. To nie „wklepywanie” komend, ale rozwijanie
+            umiejętności planowania i sprawnego rozwiązywania problemów. Poprzez zabawę offline, czyli bez prądu i ekranów, dzieci uczą się, jak zamieniać
+            skomplikowane zadania na proste kroki. Jest to uniwersalna baza, która ułatwia zrozumienie zasad działania otaczającego nas świata i język
+            przyszłości, którym Twoje dziecko może zacząć mówić już dziś: naturalnie, radośnie i z ogromną frajdą.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <Waypoint side="left" />
+
+    <!-- Dlaczego warto -->
+    <section class="section why">
+      <div class="wrap why__grid">
+        <div data-reveal>
+          <h2>Dlaczego warto kodować z dziećmi?</h2>
+          <h3>Kodowanie kojarzy Ci się z czarną magią i godzinami przed ekranem? Nic bardziej mylnego.</h3>
+          <p>
+            Kodowanie to przede wszystkim rozwój logicznego i algorytmicznego myślenia, nauka precyzyjnego wydawania instrukcji oraz kształtowanie
+            kompetencji miękkich poprzez doświadczanie. To kluczowa umiejętność przyszłości, którą można rozwijać już na etapie przedszkolnym
+            i wczesnoszkolnym, i to całkowicie bez użycia ekranów. Kompetencje cyfrowe stają się nieodłącznym elementem współczesnej edukacji. Odkryj,
+            jak naturalnie i skutecznie wzmacniać te uniwersalne zdolności u dzieci w wieku 3–10 lat.
+          </p>
+        </div>
+        <div class="why__quote" data-reveal>
+          <h2 class="visually-hidden">Kodowanie z dziećmi?</h2>
+          <blockquote>„Przecież to za trudne, za wcześnie, są na to za mali!”</blockquote>
+          <p>
+            Nic bardziej mylnego. Dzieci najlepiej uczą się właśnie przez zabawę. Sekret skutecznego kodowania tkwi w zasadzie, którą doskonale zna
+            każdy pedagog i rodzic, to dopasowanie treści do możliwości rozwojowych dziecka. Niezależnie od wieku, kluczem do sukcesu jest odpowiednia
+            metoda. Odkryj, jak Ty, jako rodzic lub nauczyciel, możesz w naturalny sposób wspierać te uniwersalne umiejętności u najmłodszych.
+          </p>
+        </div>
+      </div>
+      <div class="wrap"><div class="play" data-reveal>
+        <h2>Dlaczego zabawa to klucz do kodowania?</h2>
+        <p>
+          To proste, dzieci w wieku przedszkolnym i wczesnoszkolnym są z natury ciekawe świata, energiczne i obdarzone nieograniczoną wyobraźnią. Ich
+          naturalnym napędem jest chęć eksploracji i odkrywania. Wykorzystanie zabawy jako głównego narzędzia edukacyjnego pozwala przekształcić naukę
+          w fascynującą przygodę. To właśnie podczas swobodnej zabawy dzieci najlepiej wyrażają swoje pomysły, rozwijają kreatywność i uczą się
+          eksperymentować. Ma to fundamentalne znaczenie w programowaniu, gdzie rzadko istnieje tylko jedno poprawne rozwiązanie. Kreatywność i odwaga
+          w testowaniu nowych dróg: właśnie tego uczą Zabawy z kodowaniem.
+        </p>
+      </div></div>
+    </section>
+
+    <Waypoint side="right" />
+
+    <!-- Dla nauczycieli -->
+    <Feature image={czasNaZabawe} alt="Praca biurowa" id="dla-nauczycieli">
+      <p class="audience audience--turkus">Dla nauczycieli</p>
+      <h2>Czas na zabawę</h2>
+      <p>
+        Jesteś nauczycielem i czujesz, że czas na planowanie zajęć ucieka Ci przez palce? Doskonale to rozumiem. Stworzyłam tę przestrzeń, aby
+        przekazać w Twoje ręce gotowe, profesjonalne i sprawdzone materiały, które naprawdę działają w praktyce. To rozwiązania, które angażują dzieci
+        w fascynujące projekty edukacyjne, jednocześnie maksymalnie oszczędzając Twój cenny czas i energię.
+      </p>
+      <a class="btn" href="/bank-pomyslow#baw-sie-kodowaniem">Sprawdź darmowe materiały</a>
+    </Feature>
+
+    <Feature image={materialyNaJuz} alt="Dzieci układają znaki" flip>
+      <h2>Materiały na już</h2>
+      <p>Wspieram kadrę pedagogiczną poprzez profesjonalne szkolenia stacjonarne oraz gotowe narzędzia dydaktyczne, które ułatwiają codzienną pracę:</p>
+      <dl>
+        <dt>Playbooki</dt>
+        <dd>Pokazują, jak wpleść kodowanie w codzienną aktywność dzieci, bez sprzętu i bez stresu.</dd>
+        <dt>Praktyczne rozwiązania</dt>
+        <dd>Sprawdzone scenariusze do natychmiastowego wdrożenia w grupie.</dd>
+        <dt>Materiały spersonalizowane</dt>
+        <dd>Idealne, gdy posiadasz już roboty edukacyjne lub inne pomoce, ale szukasz świeżych pomysłów na ich efektywne wykorzystanie.</dd>
+        <dt>Projekty STEAM</dt>
+        <dd>Inspiracje i scenariusze stworzone na zamówienie, dopasowane do konkretnego tematu kompleksowego lub projektu placówki.</dd>
+        <dt>Wydarzenia specjalne</dt>
+        <dd>Tematyczne scenariusze na wyjątkowe okazje: od pikników po dni otwarte (w tym pomysły na integrację i promocję Twojej placówki).</dd>
+      </dl>
+      <p>Potrzebujesz czegoś unikalnego? Zamów innowację pedagogiczną lub materiały dopasowane do specyficznych potrzeb Twojej grupy.</p>
+      <a class="btn btn--pomarancz" href="/skontaktuj-sie-ze-mna">Zamów szkolenie</a>
+    </Feature>
+
+    <Waypoint side="left" />
+
+    <!-- Dla rodziców -->
+    <Feature image={kodowanieWDomu} alt="Praca plastyczna dziecka" id="dla-rodzicow">
+      <p class="audience audience--roz">Dla rodziców</p>
+      <h2>Kodowanie w domu? To proste</h2>
+      <p>
+        Jesteś rodzicem i chcesz, aby Twoje dziecko w naturalny sposób rozwijało logiczne myślenie oraz kreatywność? Doskonale, jesteś w dobrym
+        miejscu. Kodowanie to fundament kompetencji przyszłości, ale wcale nie musi oznaczać godzin spędzonych przed ekranem. Pokazuję, jak wpleść te
+        ważne umiejętności w Waszą codzienną, radosną zabawę, zamieniając zwykłe chwile w fascynujące odkrycia.
+      </p>
+      <a class="btn" href="/bank-pomyslow#zbuduj-to-sam">Buduj z dzieckiem</a>
+    </Feature>
+
+    <Feature image={rozwiazania} alt="Dorosła osoba z dziećmi" flip>
+      <h2>Gotowe rozwiązania dla rodziców</h2>
+      <p>Sprawdzone i praktyczne materiały, które z powodzeniem wykorzystasz w domu: bez sprzętu, bez stresu i bez konieczności bycia ekspertem.</p>
+      <dl>
+        <dt>Playbooki</dt>
+        <dd>Gotowe schematy, które pokazują, jak wpleść kodowanie w domową codzienność. Szybko odkryjesz, że to naprawdę proste.</dd>
+        <dt>Kreatywne pomysły</dt>
+        <dd>Praktyczne rozwiązania do natychmiastowego zastosowania, które rozwijają logiczne myślenie i wyobraźnię Twojego dziecka.</dd>
+        <dt>Mój sekret</dt>
+        <dd>Dziecko najlepiej uczy się właśnie poprzez zabawę. Moje materiały to klucz do uwolnienia jego naturalnego potencjału.</dd>
+      </dl>
+      <a class="btn btn--roz" href="/bank-pomyslow">Poznaj materiały</a>
+    </Feature>
+
+    <Waypoint side="right" />
+  </div>
+
+  <ProductShelf />
+
+  <div class="home home--tail">
+    <Feature image={warsztaty} alt="Warsztaty" ratio="4 / 3">
+      <h2>Szkolenia i warsztaty stacjonarne</h2>
+      <p>
+        Zapraszam na szkolenie warsztatowe dla nauczycieli i rodziców, podczas którego nauczysz się wdrażać fundamenty logiki poprzez autorskie
+        zabawy. To intensywne spotkanie z kodowaniem offline, stworzone z myślą o dorosłych, którzy chcą zyskać gotowy system pracy z grupą. Dowiedz
+        się, jak angażować dzieci i wprowadzić naukę kodowania do swojej codziennej praktyki: skutecznie, bezstresowo i już od jutra.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn--pomarancz" href="/skontaktuj-sie-ze-mna">Zarezerwuj miejsce na warsztatach</a>
+        <a class="more" href="/szkolenie-stacjonarne">Zobacz pakiety szkoleń</a>
+      </div>
+    </Feature>
+  </div>
+</Layout>
+
+<style>
+  .home { position: relative; }
+  .home > :not(.robot-track) { position: relative; z-index: 1; }
+
+  /* Hero */
+  .hero { padding-block: clamp(2rem, 6vw, 5rem) clamp(3rem, 6vw, 5rem); }
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+
+  .hero__dots { display: flex; gap: 0.9rem; margin-bottom: 1.5rem; }
+  .dot { width: clamp(28px, 4vw, 48px); aspect-ratio: 1; border-radius: 50%; }
+  .dot--turkus { background: var(--turkus); }
+  .dot--pomarancz { background: var(--pomarancz); }
+  .dot--roz { background: var(--roz); }
+
+  .hero h1 {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 0.15em;
+    color: var(--atrament);
+    overflow: hidden;
+    padding-bottom: 0.08em;
+  }
+
+  .hero h1 .ch { display: inline-block; }
+  .hero h1 .ch:nth-child(n + 6) { color: var(--turkus-ciemny); }
+
+  .hero__tagline {
+    margin-bottom: 2.25rem;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 500;
+    color: var(--atrament-70);
+  }
+
+  /* Intro */
+  .intro__inner { max-width: 820px; }
+  .intro__inner .lead { font-size: var(--step-1); }
+  .intro__inner a { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; }
+
+  /* Czym jest kodowanie */
+  .what {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem) clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .what__more { grid-column: 1 / -1; max-width: 70ch; }
+
+  .codes { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; max-width: none; }
+
+  .code {
+    display: flex;
+    gap: 1.1rem;
+    align-items: flex-start;
+    padding: 1.25rem 1.5rem;
+    background: var(--papier);
+    border-radius: 22px;
+    box-shadow: 0 0 0 2px var(--soft);
+  }
+
+  .code--turkus { --c: var(--turkus); --soft: var(--turkus-jasny); }
+  .code--pomarancz { --c: var(--pomarancz); --soft: var(--pomarancz-jasny); }
+  .code--roz { --c: var(--roz); --soft: var(--roz-jasny); }
+
+  .code__icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: var(--c);
+    color: var(--atrament);
+  }
+
+  .code--roz .code__icon { color: var(--papier); }
+
+  /* Dlaczego warto */
+  .why__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .why h3 { font-size: var(--step-1); color: var(--turkus-ciemny); font-weight: 500; }
+
+  .why__quote {
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    background: var(--pomarancz-jasny);
+    border-radius: var(--radius-tile);
+  }
+
+  blockquote {
+    margin: 0 0 1.25rem;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 600;
+    line-height: 1.15;
+    color: #8a4a00;
+  }
+
+  .play { margin-top: clamp(3rem, 8vw, 6rem); max-width: 860px; }
+
+  .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 0.75rem; }
+  .cta-row .btn { margin-top: 0; }
+  .more { font-family: var(--font-display); font-weight: 600; }
+
+  @media (max-width: 860px) {
+    .hero__grid, .what, .why__grid { grid-template-columns: 1fr; }
+    .hero__media { max-width: 480px; }
+  }
+</style>

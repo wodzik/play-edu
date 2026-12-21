@@ -1,0 +1,71 @@
+---
+// Lista PDF-ów do pobrania. Dane w src/data/downloads.ts.
+import Icon from './Icon.astro';
+import type { Download } from '../data/downloads';
+interface Props { items: Download[]; heading: string; color?: 'turkus' | 'pomarancz' | 'roz' }
+const { items, heading, color = 'turkus' } = Astro.props;
+---
+<div class:list={['downloads', `downloads--${color}`]}>
+  <h3>{heading}</h3>
+  <ul data-stagger>
+    {items.map((d) => (
+      <li>
+        <a href={`/materialy/${d.file}`} download>
+          <span class="downloads__icon"><Icon name="download" size={22} /></span>
+          <span class="downloads__title">{d.title}</span>
+          <span class="downloads__type">PDF</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .downloads { margin-top: 2.5rem; }
+  .downloads h3 { font-size: var(--step-1); }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    max-width: none;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    height: 100%;
+    padding: 0.9rem 1.2rem 0.9rem 0.9rem;
+    color: var(--atrament);
+    text-decoration: none;
+    background: var(--papier);
+    border-radius: 18px;
+    box-shadow: 0 0 0 2px var(--accent-soft);
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
+  }
+
+  a:hover { color: var(--atrament); box-shadow: 0 0 0 3px var(--accent); transform: translateY(-2px); }
+
+  .downloads--turkus { --accent: var(--turkus); --accent-soft: var(--turkus-jasny); }
+  .downloads--pomarancz { --accent: var(--pomarancz); --accent-soft: var(--pomarancz-jasny); }
+  .downloads--roz { --accent: var(--roz); --accent-soft: var(--roz-jasny); }
+
+  .downloads__icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--atrament);
+  }
+
+  .downloads--roz .downloads__icon { color: var(--papier); }
+  .downloads__title { flex: 1; font-weight: 700; line-height: 1.3; }
+  .downloads__type { font-size: 0.8rem; color: var(--atrament-70); }
+</style>

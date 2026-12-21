@@ -1,0 +1,18 @@
+---
+// Strona po wysłaniu formularza bez JavaScriptu (Web3Forms przekierowuje tu po zwykłym POST-cie).
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Wiadomość wysłana" noindex>
+  <section class="section">
+    <div class="wrap thanks">
+      <h1>Wiadomość wysłana</h1>
+      <p class="lead">Dziękuję za wiadomość. Odpowiem najszybciej, jak to możliwe.</p>
+      <a class="btn" href="/">Wróć na stronę główną</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .thanks { max-width: 720px; }
+  .thanks h1 { font-size: var(--step-3); }
+</style>

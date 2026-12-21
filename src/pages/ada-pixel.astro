@@ -1,0 +1,113 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Feature from '../components/Feature.astro';
+import AdaGuide from '../components/AdaGuide.astro';
+import AdaSpot from '../components/AdaSpot.astro';
+import { Image } from 'astro:assets';
+
+import hero from '../assets/img/ada-pixel/ada-hero.jpg';
+import portret from '../assets/img/ada-pixel/ada-portret.jpg';
+import mustHave from '../assets/img/ada-pixel/ada-must-have.jpg';
+import jakWprowadzic from '../assets/img/ada-pixel/ada-jak-wprowadzic.jpg';
+import wSali from '../assets/img/ada-pixel/ada-w-sali.jpg';
+
+const shop = 'https://www.naffy.io/mindfulplay/pacynka-ada-pixel-86h';
+---
+<Layout title="Ada Pixel" description="Ada Pixel: autorska pacynka handmade, która pomaga dzieciom oswoić świat technologii bez ekranów. Bohaterka playbooków Play Edu." ogImage={hero}>
+  <PageHero title="Poznaj Adę" image={hero} alt="Pacynka Ada Pixel" ratio="1 / 1">
+    <p class="lead" data-hero-lead>Ada Pixel: Twoja nowa pomocnica w świecie kodowania.</p>
+    <div data-hero-extra>
+      <a class="btn btn--roz" href={shop} target="_blank" rel="noopener">Kup Adę w sklepie</a>
+    </div>
+  </PageHero>
+
+  <!-- Teksty dymków Ady: propozycje do akceptacji przez Lucynę. -->
+  <AdaSpot side="right" say="Cześć! Jestem Ada Pixel." />
+
+  <Feature image={portret} alt="Pacynka Ada Pixel" flip>
+    <h2>Ada Pixel: Twoja nowa pomocnica w świecie kodowania</h2>
+    <p>
+      Poznaj Adę Pixel, autorską pacynkę handmade, która stała się motywem przewodnim moich zajęć i playbooków. Ada nie jest zwykłą zabawką. To postać,
+      która pomaga dzieciom oswoić świat technologii bez użycia ekranów. Ada Pixel przybywa do dzieci, aby pokazać, że znaki i symbole to klucz do
+      przygody. Jej obecność sprawia, że każde zadanie staje się misją do wykonania, a nauka logicznego myślenia naturalnym elementem wspólnej zabawy.
+    </p>
+  </Feature>
+
+  <AdaSpot side="left" say="Lubię porządek i precyzyjne instrukcje." />
+
+  <Feature image={mustHave} alt="Pacynka Ada Pixel">
+    <h2>Dlaczego Ada Pixel to must-have każdego pedagoga i rodzica?</h2>
+    <p>
+      Wybierając Adę Pixel, zyskujesz coś więcej niż pomoc dydaktyczną: otrzymujesz narzędzie, które błyskawicznie skupia uwagę grupy i buduje
+      emocjonalną więź z tematem kodowania. Pacynka idealnie współgra z moimi Playbookami i scenariuszami, stając się ich żywą bohaterką. Dzięki niej
+      tłumaczenie, czym jest sekwencja czy algorytm, staje się proste. W końcu to Ada Pixel potrzebuje pomocy w codziennych aktywnościach i realizacji
+      swoich pomysłów. Pozwól dzieciom odkryć radość nauki przez zabawę w towarzystwie przewodniczki, która mówi ich językiem.
+    </p>
+  </Feature>
+
+  <AdaSpot side="right" say="Pomożesz mi ułożyć algorytm?" />
+
+  <Feature image={jakWprowadzic} alt="Pacynka Ada Pixel" flip ratio="1 / 1">
+    <h2>Jak wprowadzić Adę Pixel do świata dziecka?</h2>
+    <p>
+      Wraz z pacynką otrzymasz gotowy opis oraz praktyczne wskazówki, które pomogą Ci naturalnie włączyć Adę Pixel do codziennych aktywności.
+      Przygotowany materiał wyjaśnia, jak przedstawić postać najmłodszym i w jaki sposób wykorzystać jej upodobanie do porządku oraz precyzyjnych
+      instrukcji w nauce kodowania. Dzięki tym wskazówkom nie musisz martwić się o scenariusz pierwszego spotkania: otrzymujesz sprawdzone rozwiązanie,
+      które od razu angażuje uwagę dziecka i buduje podstawy pod logiczne myślenie.
+    </p>
+  </Feature>
+
+  <AdaSpot side="left" say="Razem tropimy bugi!" />
+
+  <section class="section home-for-ada">
+    <div class="wrap home-for-ada__grid">
+      <div class="home-for-ada__text" data-reveal>
+        <h2>Dlaczego Ada Pixel powinna zamieszkać w Twojej sali lub domu?</h2>
+        <p>
+          Ada Pixel to niezwykły łącznik między dziecięcą wyobraźnią a światem logiki. Jej obecność naturalnie buduje bezpieczeństwo emocjonalne
+          i pomaga odszukać oraz naprawić błędy. Wspólnie z Adą Pixel dzieci tropią programistyczne „bugi”, ucząc się, że każda pomyłka to po prostu
+          okazja zarówno do nauki, jak i świetnej zabawy. Ta wyjątkowa pacynka pozwala na prowadzenie dialogu z grupą, skupiając uwagę najmłodszych
+          skuteczniej niż pogadanka. To idealne narzędzie dla nauczycieli i rodziców, które łączy zasady kodowania z ciepłą, analogową formą. Dzięki
+          Adzie świat technologii staje się dla dzieci w wieku 3–10 lat przyjazny, namacalny i w pełni zrozumiały.
+        </p>
+        <a class="btn btn--roz" href={shop} target="_blank" rel="noopener">Poznaj Adę bliżej</a>
+      </div>
+      <!-- Ada „wychyla się” zza dolnej krawędzi ramki przy przewijaniu (motion.ts → peekaboo). -->
+      <div class="peek-frame">
+        <div class="peek" data-peek>
+          <Image src={wSali} alt="Pacynka Ada Pixel" widths={[400, 700, 1000]} sizes="(max-width: 860px) 90vw, 40vw" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <AdaGuide />
+</Layout>
+
+<style>
+  .home-for-ada__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
+  }
+
+  .peek-frame {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: var(--radius-tile);
+    background: var(--roz-jasny);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .peek { width: 88%; }
+  .peek img { width: 100%; border-radius: 24px 24px 0 0; }
+
+  @media (max-width: 860px) {
+    .home-for-ada__grid { grid-template-columns: 1fr; }
+    .peek-frame { max-width: 480px; }
+  }
+</style>

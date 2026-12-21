@@ -1,0 +1,146 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Feature from '../components/Feature.astro';
+
+import hero from '../assets/img/poznajmy-sie/lucyna-i-ada.jpg';
+import kratownica from '../assets/img/poznajmy-sie/kratownica.jpg';
+import lineFollower from '../assets/img/poznajmy-sie/line-follower.jpg';
+import plansza from '../assets/img/poznajmy-sie/plansza.jpg';
+import photon from '../assets/img/poznajmy-sie/photon.jpg';
+
+// Etapy metody idą po kolei wraz z wiekiem dziecka, dlatego są ponumerowane.
+const steps = ['Przedszkole: zabawy bez ekranów', 'Roboty, nadal bez ekranów', 'Klasy 1–3: programowanie blokowe', 'Zajęcia indywidualne z robotem'];
+---
+<Layout title="Poznajmy się" description="Lucyna Wodzikowska: nauczycielka, certyfikowana trenerka i autorka Play Edu. Metoda nauki kodowania od zabaw bez ekranów po pierwsze projekty." ogImage={hero}>
+  <PageHero title="Kto tworzy Play Edu?" image={hero} alt="Lucyna i pacynka" ratio="4 / 5">
+    <p class="lead" data-hero-lead>
+      Lucyna Wodzikowska: to ja stoję za marką Play Edu i jako praktyczka głęboko wierzę, że najlepsza nauka dzieje się poprzez zabawę i doświadczanie.
+    </p>
+    <div data-hero-extra>
+      <p>
+        Jako nauczycielka, pasjonatka innowacji i certyfikowana trenerka w oświacie, od lat wprowadzam kodowanie do codziennych zajęć z najmłodszymi.
+        Moje materiały to gotowe rozwiązania i czysta praktyka, którą sprawdziłam „w boju” z najbardziej wymagającymi ekspertami od zabawy
+        i autentyczności: przedszkolakami. Dzielę się z Tobą tym, co naprawdę działa, abyś mogła i mógł uczyć z polotem, skutecznie i z uśmiechem.
+      </p>
+    </div>
+  </PageHero>
+
+  <section class="section method">
+    <div class="wrap" data-reveal>
+      <h2>Metoda, która rośnie razem z dzieckiem</h2>
+      <p>
+        Poznaj moją metodę pracy, która ewoluuje wraz z wiekiem dziecka. Realizując autorski program nauki kodowania, buduję bezpieczny most pomiędzy
+        filozofią unplugged a świadomym wejściem w świat cyfrowy, prowadząc dzieci od radosnych Zabaw z kodowaniem aż po ich pierwsze inżynierskie projekty.
+      </p>
+    </div>
+    <ol class="wrap steps" data-stagger>
+      {steps.map((s, i) => <li><span class="steps__n">{i + 1}</span>{s}</li>)}
+    </ol>
+  </section>
+
+  <Feature image={kratownica} alt="Kratownica" flip>
+    <h2>Zabawy z kodowaniem w przedszkolu</h2>
+    <p>Na co dzień zapraszam dzieci do świata, w którym główną bohaterką jest Ada Pixel, przewodniczka po krainie logicznych wyzwań.</p>
+    <p>
+      Moje Zabawy z kodowaniem nie potrzebują prądu, ekranów ani stosu kart pracy. Jedyne, czego potrzebuję, to dziecięca supermoc: wyobraźnia.
+      Stawiam na naukę przez zabawę, doświadczanie i kodowanie unplugged, dzięki czemu dzieci budują solidne fundamenty kompetencji cyfrowych oraz miękkich.
+    </p>
+    <p>
+      Co wybieram zamiast tabletów? Kratownice, gry logiczne, kolorowe karty, kubeczki oraz klocki (wplatam metodę 6 klocków i Korbo Code). Całość
+      uzupełniam autorskimi materiałami oraz pomocami sensorycznymi, angażując ruch i dotyk w rozwiązywanie kreatywnych łamigłówek.
+    </p>
+    <p>To właśnie te sprawdzone „w boju” rozwiązania trafiają później do moich publikacji, które możesz z powodzeniem wykorzystać w swojej pracy lub domu.</p>
+  </Feature>
+
+  <Feature image={lineFollower} alt="Robot typu line follower">
+    <h2>Hello robo! Kodujemy roboty (nadal bez ekranów)</h2>
+    <p>Kiedy dzieci opanują już podstawy z Adą Pixel, wchodzimy na wyższy poziom wtajemniczenia: moi podopieczni poznają przyjaciół Ady Pixel, czyli roboty.</p>
+    <p>
+      Na warsztatach z robotami edukacyjnymi również nie używamy tabletów ani komputerów. Brzmi niewiarygodnie? A jednak! To właśnie tak dzieci
+      oswajają technologię: poprzez bezpośrednie działanie i wspólną zabawę. Kodują one roboty takie jak Ozobot, Qobo, Mouse, SuperDoc, Mind czy Bee-Bot,
+      które wykonują zadania bez pośrednictwa ekranu.
+    </p>
+    <p>
+      To idealny krok naprzód, który uczy precyzyjnego planowania i wyciągania wniosków. Pozostając w pełnej zgodzie z moją filozofią nauki przez
+      doświadczanie, przygotowuje dzieci do programowania wizualnego na etapie szkolnym.
+    </p>
+  </Feature>
+
+  <Feature image={plansza} alt="Plansza" flip>
+    <h2>Z uczniami ruszam o krok dalej</h2>
+    <p>Kiedy moi podopieczni opanowali już kodowanie przez zabawę z Adą Pixel i doskonale radzą sobie z robotami, przychodzi czas na świadome kroki w cyfrowym świecie.</p>
+    <p>
+      Z myślą o uczniach klas 1–3 szkoły podstawowej stworzyłam kontynuację warsztatów, w której do naszych działań włączam platformy internetowe
+      i aplikacje tabletowe. Stają się one narzędziem do programowania blokowego. Podczas warsztatów łączę pracę z robotami z nauką w środowiskach
+      takich jak Scratch, Scottie Go! czy Blockly.
+    </p>
+    <p>
+      Mój autorski program pozwala zaspokoić naturalną ciekawość starszych dzieci, łącząc zagadnienia narzędziowe z zaawansowaną logiką. Uczestnicy
+      zajęć nie tylko tworzą własne projekty w języku wizualnym, ale przede wszystkim uczą się myśleć jak prawdziwi inżynierowie: planują sekwencje
+      kroków, wykrywają błędy i samodzielnie je naprawiają. To połączenie technologii i praktycznego działania, które przygotowuje młodych koderów do
+      twórczego korzystania z cyfrowej przyszłości.
+    </p>
+  </Feature>
+
+  <Feature image={photon} alt="Robot Photon na kolorowej macie">
+    <h2>Robot i ja: zajęcia indywidualne</h2>
+    <p>
+      Zajęcia indywidualne to czas, w którym robot staje się dla dziecka partnerem w nauce i rozwoju. Pracuję w oparciu o moduł Photon Specjalne
+      Potrzeby Edukacyjne, tworząc i realizując przy tym własne, autorskie koncepty. Dzięki temu każde spotkanie jest skrojone na miarę: uwzględniam
+      pasje dziecka oraz jego aktualne potrzeby emocjonalne.
+    </p>
+    <p>
+      Razem z robotem Photon dziecko trenuje planowanie i rozwiązywanie problemów, budując przy tym pewność siebie. To bezpieczna przestrzeń, w której
+      uczy się radzić sobie z wyzwaniami, cieszyć z małych sukcesów i oswajać technologię w swoim własnym tempie. Takie podejście zamienia naukę
+      w pełną wsparcia, namacalną przygodę.
+    </p>
+    <a class="btn btn--pomarancz" href="/skontaktuj-sie-ze-mna">Napisz do mnie</a>
+  </Feature>
+</Layout>
+
+<style>
+  .method { padding-bottom: 0; }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+    padding: 0;
+    list-style: none;
+    max-width: var(--max);
+  }
+
+  .steps li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.15rem;
+    line-height: 1.25;
+    background: var(--papier);
+    border-radius: 22px;
+    box-shadow: 0 0 0 2px var(--turkus-jasny);
+  }
+
+  .steps__n {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    font-weight: 650;
+    border-radius: 50%;
+    background: var(--turkus);
+  }
+
+  .steps li:nth-child(2) .steps__n { background: var(--pomarancz); }
+  .steps li:nth-child(3) .steps__n { background: var(--roz); color: var(--papier); }
+  .steps li:nth-child(4) .steps__n { background: var(--atrament); color: var(--papier); }
+
+  @media (max-width: 860px) {
+    .steps { grid-template-columns: 1fr 1fr; }
+  }
+</style>

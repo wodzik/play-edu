@@ -1,0 +1,165 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Feature from '../components/Feature.astro';
+
+import hero from '../assets/img/szkolenia/hero-open.jpg';
+import logika from '../assets/img/szkolenia/logika-w-codziennosci.jpg';
+import przepisy from '../assets/img/szkolenia/gotowe-przepisy.jpg';
+import zmysly from '../assets/img/szkolenia/od-zmyslow.jpg';
+import polityka from '../assets/img/szkolenia/polityka-oswiatowa.jpg';
+
+// Pakiety szkoleń. Kolejność = od najmniejszego do największego.
+const packages = [
+  {
+    name: 'Podstawowy',
+    tag: 'Tematyczny start',
+    text: 'Wybierz jeden z dwóch modułów specjalistycznych, aby błyskawicznie wprowadzić nową energię do pracy z dziećmi.',
+    items: [
+      'Szkolenie do wyboru: „Wstęp do integracji sensorycznej” lub „Jak kodować z przedszkolakami?”.',
+      'Optymalne połączenie teorii z warsztatem: dynamiczne spotkanie stacjonarne nastawione na praktykę.',
+      'Niezbędnik dydaktyczny: zbiór sprawdzonych rozwiązań gotowych do wykorzystania „od zaraz”.',
+      'Imienne Certyfikaty Praktyka dla uczestników oraz oficjalne potwierdzenie realizacji dla placówki.',
+    ],
+  },
+  {
+    name: 'Rozszerzony',
+    tag: 'Solidne podstawy',
+    text: 'Rozszerzona oferta, która buduje pomost między zrozumieniem potrzeb sensorycznych a nauką logicznego myślenia.',
+    items: [
+      'Dwa moduły szkoleniowe: pełna realizacja programów z zakresu SI oraz kodowania offline w nurcie Play Edu.',
+      'Elastyczność logistyczna: możliwość realizacji modułów w różne dni, w pełnym dopasowaniu do grafiku Twojej placówki.',
+      'Bogaty katalog narzędzi: zbiór gotowych scenariuszy i zabaw, które wzbogacą Twoją codzienną praktykę pedagogiczną.',
+      'Imienne Certyfikaty Praktyka dla kadry oraz potwierdzenie wdrożenia obu kluczowych obszarów przez placówkę.',
+    ],
+  },
+  {
+    name: 'Kompleksowy',
+    tag: 'Innowacja i mentoring',
+    text: 'Zaawansowany cykl szkoleniowo-warsztatowy, który łączy wiedzę z obu dziedzin w spójną metodologię pracy i przygotowuje Twoją placówkę do wdrożenia innowacji pedagogicznej.',
+    items: [
+      'Fundament i praktyka: realizacja modułów bazowych wraz z przygotowaniem kadry do prowadzenia unikalnych zajęć „Zmysłami dzień zakodowany”.',
+      'Wsparcie wdrożeniowe: praktyczne zajęcia pokazowe z dziećmi oraz półroczny mentoring terapeuty SI i trenera kodowania. Realna pomoc przy wprowadzaniu autorskiej innowacji.',
+      'Kompletny warsztat pracy: zestawy autorskich aktywności, gotowe scenariusze dni sensorycznych z elementami kodowania oraz bogate materiały dydaktyczne dostępne wyłącznie w tym pakiecie.',
+      'Program w pełni dopasowany do rytmu Twojej placówki, zakończony uzyskaniem Certyfikatów Praktyka oraz dokumentacji potwierdzającej nowe kompetencje zespołu.',
+    ],
+  },
+];
+---
+<Layout title="Szkolenia stacjonarne" description="Szkolenia stacjonarne dla kadry przedszkoli i szkół: zabawy z kodowaniem offline, integracja sensoryczna, mentoring i Certyfikat Praktyka." ogImage={hero}>
+  <PageHero title="Szkolenia stacjonarne" lead="Dla pracowników placówek oświatowych" image={hero} alt="Zawieszka „open” na drzwiach do księgarni">
+    <div data-hero-extra>
+      <a class="btn" href="#pakiety">Zobacz pakiety</a>
+    </div>
+  </PageHero>
+
+  <Feature image={logika} alt="Kobieta wybiera ofertę Play Edu" flip>
+    <p class="audience audience--turkus">Zabawy z kodowaniem</p>
+    <h2>Logika ukryta w codzienności</h2>
+    <p>
+      Odkryj fascynujący świat kodowania, w którym najlepszymi narzędziami są ruch, wyobraźnia i przedmioty z najbliższego otoczenia dziecka. Podczas
+      szkolenia zgłębimy istotę kodowania jako naturalnego procesu rozwijania logicznego myślenia i procesów poznawczych, kluczowych dla
+      wszechstronnego wzrostu przedszkolaka. Łączę teorię z dynamiczną częścią warsztatową, udowadniając, że mądra edukacja opiera się na genialnych
+      w swej prostocie pomysłach i wspólnej zabawie.
+    </p>
+  </Feature>
+
+  <Feature image={przepisy} alt="Kobieta trzyma materiały Play Edu">
+    <h2>Gotowe przepisy na zabawę z elementami kodowania</h2>
+    <p>
+      Zyskaj dostęp do autorskiego zestawu zabaw, które tchną nową energię w Twoje codzienne zajęcia. Zaprojektowałam je tak, byś mógł/-a przetestować
+      je w swojej grupie już następnego dnia po warsztatach. Każdy uczestnik otrzymuje imienny Certyfikat Praktyka, wzbogacony o pełen pakiet
+      sprawdzonych rozwiązań, który staje się Twoim osobistym narzędziownikiem gotowym do użycia „od zaraz”.
+    </p>
+    <a class="btn btn--pomarancz" href="/skontaktuj-sie-ze-mna">Porozmawiajmy o współpracy</a>
+  </Feature>
+
+  <section class="section senses">
+    <div class="wrap" data-reveal>
+      <p class="audience audience--roz">Od zmysłów do logiki</p>
+      <h2>Autorskie szkolenia warsztatowe z mentoringiem</h2>
+      <p class="lead">Stworzone i realizowane we współpracy z doświadczonym terapeutą i diagnostą integracji sensorycznej.</p>
+    </div>
+  </section>
+
+  <Feature image={zmysly} alt="Innowacyjna oferta szkoleniowa" flip>
+    <h2>Od regulacji zmysłów do kodowania: kompletny system pracy offline</h2>
+    <p>
+      Połączenie terapii integracji sensorycznej z nauką kodowania offline to kompletna odpowiedź na wyzwania współczesnej edukacji. Dwuetapowy model
+      szkoleniowy powstał we współpracy z terapeutą integracji sensorycznej i pedagogiem specjalnym. Pozwala on w pierwszej kolejności zadbać
+      o regulację procesów sensorycznych dziecka, by na tym stabilnym fundamencie budować kompetencje logiczne. To gotowy system pracy, który uczy, jak
+      poprzez ruch i kreatywność efektywnie rozwijać umysł młodego człowieka.
+    </p>
+  </Feature>
+
+  <Feature image={polityka} alt="Plakat na półce">
+    <h2>Współczesna edukacja: realizacja priorytetów polityki oświatowej</h2>
+    <p>
+      Wzmocnij potencjał swojej placówki dzięki programowi, który w pełni wpisuje się w aktualne kierunki polityki oświatowej państwa oraz promuje
+      zasady higieny cyfrowej. Program szkolenia skupia się na rozwijaniu kompetencji kadry w zakresie profilaktyki integracji sensorycznej oraz
+      kształtowaniu umiejętności logicznego myślenia bez wykorzystania ekranów. Wybierając to szkolenie, wdrażasz sprawdzone metody dbania o regulację
+      bodźców i dobrostan poznawczy przedszkolaków. Pozwala to na realizację kluczowych priorytetów edukacyjnych w sposób nowoczesny, a zarazem
+      bezpieczny dla układu nerwowego dziecka.
+    </p>
+    <a class="btn btn--pomarancz" href="/skontaktuj-sie-ze-mna">Dopasujmy plan działania do Twoich potrzeb</a>
+  </Feature>
+
+  <section class="section" id="pakiety">
+    <div class="wrap">
+      <h2 data-reveal>Dobierz pakiet dopasowany do Twojej placówki</h2>
+      <div class="packages" data-stagger>
+        {packages.map((p, i) => (
+          <article class:list={['package', `package--${i}`]}>
+            <header>
+              <h3>{p.name}</h3>
+              <p class="package__tag">{p.tag}</p>
+            </header>
+            <p>{p.text}</p>
+            <ul>
+              {p.items.map((it) => <li>{it}</li>)}
+            </ul>
+            <a class:list={['btn', { 'btn--pomarancz': i === 1, 'btn--roz': i === 2 }]} href="/skontaktuj-sie-ze-mna">Zapytaj o pakiet {p.name.toLowerCase()}</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .senses { padding-bottom: 0; }
+
+  .packages {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+    align-items: stretch;
+  }
+
+  .package {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.5rem, 3vw, 2rem);
+    background: var(--papier);
+    border-radius: var(--radius-tile);
+    border-top: 10px solid var(--c);
+    box-shadow: 0 0 0 2px var(--soft);
+  }
+
+  .package--0 { --c: var(--turkus); --soft: var(--turkus-jasny); }
+  .package--1 { --c: var(--pomarancz); --soft: var(--pomarancz-jasny); }
+  .package--2 { --c: var(--roz); --soft: var(--roz-jasny); }
+
+  .package h3 { margin-bottom: 0.2rem; }
+  .package__tag { font-family: var(--font-display); font-weight: 500; font-size: 1.2rem; color: var(--atrament-70); }
+
+  .package ul { flex: 1; padding-left: 1.2rem; }
+  .package li + li { margin-top: 0.6rem; }
+  .package li::marker { color: var(--c); }
+  .package .btn { align-self: flex-start; margin-top: 1rem; }
+
+  @media (max-width: 1000px) {
+    .packages { grid-template-columns: 1fr; max-width: 640px; }
+  }
+</style>

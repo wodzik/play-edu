@@ -1,0 +1,9 @@
+---
+// Znacznik trasy robota (strona główna). Stawiaj między sekcjami: tu robot skręca na wskazaną stronę.
+interface Props { side: 'left' | 'right' | 'center' }
+const { side } = Astro.props;
+---
+<div class="waypoint" data-waypoint={side} aria-hidden="true"></div>
+<style>
+  .waypoint { height: 0; }
+</style>
