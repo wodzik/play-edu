@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 // Strona statyczna na GitHub Pages pod domeną play-edu.pl.
 // format: 'file' daje poznajmy-sie.html, więc adresy zostają takie jak w Drupalu (/poznajmy-sie, bez ukośnika).
 export default defineConfig({
-  site: 'https://play-edu.pl',
+  site: process.env.PUBLIC_SITE_URL || 'https://play-edu.pl',
   trailingSlash: 'never',
   build: { format: 'file' },
   redirects: {

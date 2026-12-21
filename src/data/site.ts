@@ -4,7 +4,9 @@
 export const site = {
   name: 'Play Edu',
   tagline: 'Zabawy z kodowaniem',
-  url: 'https://play-edu.pl',
+  // Adres strony w linkach kanonicznych, podglądzie linku i przekierowaniu formularza.
+  // Na czas testów CI podstawia zmienną repo SITE_URL (np. https://nowa.play-edu.pl); docs/deploy.md.
+  url: import.meta.env.PUBLIC_SITE_URL || 'https://play-edu.pl',
   description:
     'Kodowanie bez ekranów dla dzieci w wieku 3–10 lat. Playbooki, pacynka Ada Pixel, darmowe materiały i szkolenia dla nauczycieli. Lucyna Wodzikowska.',
   author: 'Lucyna Wodzikowska',

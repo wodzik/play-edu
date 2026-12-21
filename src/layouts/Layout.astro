@@ -7,7 +7,6 @@ import { getImage } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
-import defaultOg from '../assets/img/start/hero-maki.jpg';
 
 interface Props {
   title?: string;
@@ -16,11 +15,12 @@ interface Props {
   noindex?: boolean;
 }
 
-const { title, description = site.description, ogImage = defaultOg, noindex = false } = Astro.props;
+const { title, description = site.description, ogImage, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.tagline}`;
-const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '');
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/(^|\/)index$/, '').replace(/\/$/, '');
 const canonical = new URL(path || '/', site.url).href;
-const og = await getImage({ src: ogImage, width: 1200, format: 'jpg' });
+// Bez ogImage: wspólna karta public/og.jpg (1200×630). Ze zdjęciem strony: przycięte do tego samego formatu.
+const og = ogImage ? (await getImage({ src: ogImage, width: 1200, height: 630, fit: 'cover', format: 'jpg' })).src : '/og.jpg';
 ---
 <!doctype html>
 <html lang="pl">
@@ -40,7 +40,10 @@ const og = await getImage({ src: ogImage, width: 1200, format: 'jpg' });
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL(og.src, site.url).href} />
+    <meta property="og:image" content={new URL(og, site.url).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Play Edu: zabawy z kodowaniem" />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>

@@ -26,12 +26,18 @@
    - opcjonalnie AAAA dla `@`: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`;
    - dodaj `www`: CNAME → `wodzik.github.io.` (jawny rekord, żeby GitHub wystawił certyfikat dla www i przekierowywał na domenę główną);
    - **MX i TXT (SPF) zostaw bez zmian.**
-3. **Repo → Settings → Pages → Custom domain**: wpisz `play-edu.pl`, zapisz. Gdy GitHub potwierdzi DNS i wystawi certyfikat (od kilku minut do kilku godzin), zaznacz **Enforce HTTPS**.
-4. Sprawdź podstrony, PDF-y, audio i wyślij testową wiadomość z formularza.
-5. Na MyDevil wyłącz tylko stronę (Drupal). Zrób wcześniej kopię bazy i `sites/default/files`. Konto i pocztę zostaw.
+3. **Usuń zmienną repo `SITE_URL`** (Settings → Secrets and variables → Actions → Variables, albo `gh variable delete SITE_URL -R wodzik/play-edu`). Na czas testów ma wartość `https://nowa.play-edu.pl` i podmienia adres w linkach kanonicznych, mapie strony, podglądzie linku (`og.jpg`) i przekierowaniu formularza. Bez niej wszystko wskazuje na `https://play-edu.pl`.
+4. **Repo → Settings → Pages → Custom domain**: wpisz `play-edu.pl`, zapisz. Gdy GitHub potwierdzi DNS i wystawi certyfikat (od kilku minut do kilku godzin), zaznacz **Enforce HTTPS**.
+5. Sprawdź podstrony, PDF-y, audio i wyślij testową wiadomość z formularza.
+6. Na MyDevil wyłącz tylko stronę (Drupal). Zrób wcześniej kopię bazy i `sites/default/files`. Konto i pocztę zostaw.
 
 Rekord `*` sprawia, że każda poddomena trafia na GitHub Pages. Weryfikacja domeny z kroku 1 blokuje podpięcie takiej poddomeny pod cudze repo, więc jest obowiązkowa.
 
 Wariant ostrożny: najpierw dodaj CNAME `nowa` → `wodzik.github.io.`, ustaw w Pages domenę `nowa.play-edu.pl`, przetestuj, a dopiero potem wykonaj krok 2 i zmień domenę w Pages na `play-edu.pl`.
 
 `public/CNAME` przy deployu przez Actions jest ignorowany; domenę ustawia się w ustawieniach Pages.
+
+## Podgląd linku (Slack, Messenger, Facebook)
+
+Wszystkie strony pokazują kartę `public/og.jpg` (1200×630: logo, hasło, zdjęcie, Ada). Strona może podać własne zdjęcie przez `ogImage` w `<Layout>`; Astro przytnie je do 1200×630.
+Komunikatory trzymają podgląd w pamięci: po zmianie karty nowy obrazek zobaczysz dopiero przy linku, którego wcześniej nie wysyłano, np. z dopiskiem `?v=2`.

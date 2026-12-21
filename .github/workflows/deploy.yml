@@ -18,6 +18,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # Pusta zmienna repo = https://play-edu.pl. Ustaw SITE_URL tylko na czas testów na innej domenie.
+      PUBLIC_SITE_URL: ${{ vars.SITE_URL }}
     steps:
       - uses: actions/checkout@v7
       - uses: withastro/action@v6
