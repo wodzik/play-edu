@@ -9,7 +9,7 @@
     "check": "astro check"
   },
   "dependencies": {
-    "@fontsource-variable/fredoka": "^5.3.1",
+    "@fontsource-variable/baloo-2": "^5.3.1",
     "@fontsource/atkinson-hyperlegible": "^5.3.1",
     "astro": "^7.5.2",
     "gsap": "^3.15.1",

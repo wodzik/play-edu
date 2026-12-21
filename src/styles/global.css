@@ -16,7 +16,7 @@
   --mata: #f5fcfc;
   --kratka: rgb(0 194 204 / 0.13);
 
-  --font-display: 'Fredoka Variable', 'Fredoka', ui-rounded, system-ui, sans-serif;
+  --font-display: 'Baloo 2 Variable', 'Baloo 2', ui-rounded, system-ui, sans-serif;
   --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
 
   --cell: 48px; /* rozmiar jednego pola kratownicy; robot porusza się po tej siatce */
