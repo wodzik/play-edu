@@ -10,7 +10,8 @@
 
 - Serwery nazw: `dns1.mydevil.net`, `dns2.mydevil.net`, więc strefę DNS edytuje się w **panelu MyDevil**, nie w OVH (OVH to rejestrator).
 - Poczta `kontakt@play-edu.pl` działa na MyDevil: MX `10 mail31.mydevil.net`, SPF `v=spf1 mx a include:mail31.mydevil.net -all`.
-- Strona: A `@` → `212.91.26.216`, `www` → CNAME `play-edu.pl`.
+- Strona: A `@` → `212.91.26.216`. Rekord wieloznaczny `*` → CNAME `play-edu.pl` obsługuje też `www`.
+- Wersja testowa: `nowa` → CNAME `wodzik.github.io`, ustawiona jako domena Pages, HTTPS wymuszony: https://nowa.play-edu.pl.
 
 **Nie wyłączaj konta MyDevil**: bez niego przestanie działać poczta, a na nią przychodzą wiadomości z formularza.
 
@@ -23,11 +24,13 @@
    - usuń A `@` → `212.91.26.216`;
    - dodaj cztery rekordy A dla `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`;
    - opcjonalnie AAAA dla `@`: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`;
-   - `www`: CNAME → `wodzik.github.io.`;
+   - dodaj `www`: CNAME → `wodzik.github.io.` (jawny rekord, żeby GitHub wystawił certyfikat dla www i przekierowywał na domenę główną);
    - **MX i TXT (SPF) zostaw bez zmian.**
 3. **Repo → Settings → Pages → Custom domain**: wpisz `play-edu.pl`, zapisz. Gdy GitHub potwierdzi DNS i wystawi certyfikat (od kilku minut do kilku godzin), zaznacz **Enforce HTTPS**.
 4. Sprawdź podstrony, PDF-y, audio i wyślij testową wiadomość z formularza.
 5. Na MyDevil wyłącz tylko stronę (Drupal). Zrób wcześniej kopię bazy i `sites/default/files`. Konto i pocztę zostaw.
+
+Rekord `*` sprawia, że każda poddomena trafia na GitHub Pages. Weryfikacja domeny z kroku 1 blokuje podpięcie takiej poddomeny pod cudze repo, więc jest obowiązkowa.
 
 Wariant ostrożny: najpierw dodaj CNAME `nowa` → `wodzik.github.io.`, ustaw w Pages domenę `nowa.play-edu.pl`, przetestuj, a dopiero potem wykonaj krok 2 i zmień domenę w Pages na `play-edu.pl`.
 
