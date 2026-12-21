@@ -16,7 +16,7 @@
   --mata: #f5fcfc;
   --kratka: rgb(0 194 204 / 0.13);
 
-  --font-display: 'Baloo 2 Variable', 'Baloo 2', ui-rounded, system-ui, sans-serif;
+  --font-display: 'Nunito Variable', 'Nunito', ui-rounded, system-ui, sans-serif;
   --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
 
   --cell: 48px; /* rozmiar jednego pola kratownicy; robot porusza się po tej siatce */
@@ -73,14 +73,14 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.01em;
   margin: 0 0 0.6em;
   text-wrap: balance;
 }
 
-h1 { font-size: var(--step-4); font-weight: 650; line-height: 0.95; }
+h1 { font-size: var(--step-4); font-weight: 900; line-height: 0.95; }
 h2 { font-size: var(--step-3); }
 h3 { font-size: var(--step-2); }
 h4 { font-size: var(--step-1); }
@@ -154,7 +154,7 @@ a:hover { color: var(--roz-ciemny); }
   padding: 0.85rem 1.6rem;
   font-family: var(--font-display);
   font-size: 1.1rem;
-  font-weight: 600;
+  font-weight: 800;
   line-height: 1.2;
   color: var(--atrament);
   background: var(--turkus);
@@ -193,7 +193,7 @@ a:hover { color: var(--roz-ciemny); }
   margin-bottom: 1rem;
   font-family: var(--font-display);
   font-size: var(--step-1);
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .audience::before {

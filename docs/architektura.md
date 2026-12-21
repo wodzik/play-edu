@@ -29,7 +29,7 @@ public/         pliki serwowane bez zmian: PDF-y, mp3, favicon, CNAME, robots.tx
 
 - Kolory z logo: turkus `#00C2CC`, pomarańcz `#FF8C01`, róż `#FD218B`. Tekst: atrament `#143642`. Do tekstu na białym używamy ciemniejszych odcieni (`--turkus-ciemny`, `--roz-ciemny`), bo jasne nie mają kontrastu.
 - Tło całej strony to kratka 48 px, czyli mata do kodowania. Ten sam rozmiar pola (`--cell`) wyznacza trasę robota.
-- Fonty (self-hosted przez Fontsource, bez Google Fonts): Baloo 2 do nagłówków, bo ma zaokrąglony, gruby krój jak napis w logo i pełne polskie znaki (Fredoka, wybrana na początku, nie ma ą, ę, ł, ś, ż…); Atkinson Hyperlegible do tekstu, bo jest projektowany pod czytelność.
+- Fonty (self-hosted przez Fontsource, bez Google Fonts): Nunito (grubości 800–900) do nagłówków: zaokrąglona jak napis w logo i ma pełne polskie znaki (Fredoka nie ma ą, ę, ł, ś, ż, a Baloo 2 klientce nie pasowała); Atkinson Hyperlegible do tekstu, bo jest projektowany pod czytelność.
 - Przyciski to kapsuły jak klocki w logo; zdjęcia w zaokrąglonych kafelkach.
 
 ## Wydajność i dostępność
